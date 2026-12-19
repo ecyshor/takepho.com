@@ -1,142 +1,192 @@
-/* Home page only (index.html), loaded after style.css. The page is one route:
-   photos come in (Takeout + Apple Photos), become trips, become albums, get
-   backed up. The amber dashed route line is the one recurring device; the
-   two destinations keep the colours they have in the app's Sync page
-   (Apple Photos teal, Proton Photos violet). */
+/* Home page only (index.html), loaded after style.css. An evening with your
+   travel photos: a warm paper-and-ink neutral ramp, one amber accent (the
+   selected trip, link underlines, the chapter pins), and one rich moment, the
+   trip album in the hero, made of the sample library's real photos. Apple
+   Photos teal and Proton Photos violet stay as the two destinations' colours,
+   as in the app's Sync page. */
 
-:root {
-  --dusk: #211D4E;
-  --dusk-ink: #F4F3FF;
-  --dusk-muted: #BDB9E6;
-  --dusk-line: rgba(244, 243, 255, 0.22);
-  --route: #F2A93B;
-  --route-ink: #2A1B00;
+body.home {
+  --h-bg: #F6F4EF;
+  --h-card: #FDFCF9;
+  --h-raised: #EEEAE2;
+  --h-text: #1F1B16;
+  --h-text-2: #5E554A;
+  --h-text-3: #766D61;
+  --h-line: rgba(31, 27, 22, 0.1);
+  --h-line-strong: rgba(31, 27, 22, 0.2);
+  --h-amber: #E9A23B;
+  --h-amber-ink: #8A5300;
+  --h-on-amber: #2A1B00;
+  --h-shadow: 0 1px 2px rgba(31, 27, 22, 0.05), 0 12px 32px rgba(31, 27, 22, 0.08);
+  --h-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --apple: #0B8F85;
   --proton: #6D4AFF;
-  --print: #FFFFFF;
-  --shadow-print: 0 14px 28px rgba(10, 8, 34, 0.45), 0 2px 6px rgba(10, 8, 34, 0.35);
+
+  /* the shared components in style.css read these */
+  --paper: var(--h-bg);
+  --surface: var(--h-card);
+  --ink: var(--h-text);
+  --muted: var(--h-text-2);
+  --line: var(--h-line);
+  --control-line: var(--h-line-strong);
+  --brand: var(--h-text);
+  --brand-ink: var(--h-card);
+  --btn-hover: #3A332B;
+  --link: var(--h-text);
+  --focus: var(--h-amber-ink);
+  --app-photos: var(--h-amber);
+  --code-bg: var(--h-raised);
+  --code-border: var(--h-line);
+
+  background: var(--h-bg);
+  color: var(--h-text);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --dusk: #1A1740;
+  body.home {
+    --h-bg: #161513;
+    --h-card: #1C1A18;
+    --h-raised: #262421;
+    --h-text: #EFE9DE;
+    --h-text-2: #AAA398;
+    --h-text-3: #8E877C;
+    --h-line: rgba(239, 233, 222, 0.1);
+    --h-line-strong: rgba(239, 233, 222, 0.2);
+    --h-amber: #F2A93B;
+    --h-amber-ink: #F2B85A;
+    --h-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
     --apple: #3ED3B8;
     --proton: #A58DFF;
-    --print: #F2F1EC;
+    --btn-hover: #FFFFFF;
   }
 }
 
-/* One primary colour on the home page: the route amber of the hero */
-body.home {
-  --brand: var(--route);
-  --brand-ink: var(--route-ink);
-  --btn-hover: #FFC062;
-}
+/* ---------- Chrome: header, links, buttons ---------- */
 
-/* The header sits on the hero's dusk, edge to edge */
 body.home header.container {
   margin-bottom: 0;
+  padding-top: 12px;
+  padding-bottom: 12px;
   border-bottom-color: transparent;
-  background-color: var(--dusk);
-  box-shadow: 0 0 0 100vmax var(--dusk);
+  background-color: var(--h-bg);
+  box-shadow: 0 0 0 100vmax var(--h-bg);
   clip-path: inset(0 -100vmax);
 }
 
-body.home .brand,
+body.home .brand {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
 body.home .brand:hover {
-  color: var(--dusk-ink);
+  color: var(--h-text);
 }
 
 body.home .nav a:not(.btn) {
-  color: var(--dusk-muted);
+  color: var(--h-text-2);
 }
 
 body.home .nav a:not(.btn):hover {
-  color: var(--dusk-ink);
+  color: var(--h-text);
+  text-decoration: none;
 }
 
-body.home :focus-visible {
-  outline-color: var(--route);
-}
-
-/* ---------- Hero ---------- */
-
-.h-hero {
-  background: var(--dusk);
-  color: var(--dusk-ink);
-  padding: 32px 0 40px;
-  overflow: hidden;
-}
-
-.h-hero-head {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 48px;
-  align-items: end;
-}
-
-.h-hero h1 {
-  color: var(--dusk-ink);
-  font-size: clamp(2.5rem, 5.4vw, 4.25rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  max-width: 15ch;
-  margin: 0;
-}
-
-.h-lead {
-  font-size: 1.1rem;
-  line-height: 1.55;
-  color: var(--dusk-muted);
-  margin: 0 0 24px;
-  max-width: 52ch;
-}
-
-.h-hero .hero-actions {
-  margin-bottom: 14px;
-}
-
-.h-hero .btn.h-btn-light {
-  background: var(--route);
-  border-color: var(--route);
-  color: var(--route-ink);
-}
-
-.h-hero .btn.h-btn-light:hover {
-  background: #FFC062;
-  border-color: #FFC062;
-  color: var(--route-ink);
-}
-
-.h-hero .btn.h-btn-ghost {
-  color: var(--dusk-ink);
-  border-color: var(--dusk-line);
-}
-
-.h-hero .btn.h-btn-ghost:hover {
-  background: rgba(244, 243, 255, 0.08);
-  border-color: var(--dusk-muted);
-  color: var(--dusk-ink);
-}
-
-.h-hero a:not(.btn) {
-  color: var(--dusk-ink);
+body.home main a:not(.btn) {
   text-decoration: underline;
-  text-decoration-color: var(--route);
+  text-decoration-color: var(--h-amber);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 
-.h-hero :focus-visible {
-  outline-color: var(--route);
+body.home main a:not(.btn):hover {
+  color: var(--h-amber-ink);
+}
+
+body.home .btn {
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 12px 20px;
+  transition: background-color 150ms var(--h-ease), border-color 150ms var(--h-ease), color 150ms var(--h-ease);
+}
+
+body.home .btn:active {
+  transform: scale(0.98);
+}
+
+body.home .btn-demo {
+  padding: 12px 20px;
+  font-size: 1rem;
+}
+
+body.home .nav .btn {
+  padding: 8px 16px;
+}
+
+body.home .btn-secondary {
+  background: var(--h-card);
+  border-color: var(--h-line-strong);
+  color: var(--h-text);
+}
+
+body.home .btn-secondary:hover {
+  background: var(--h-raised);
+  border-color: var(--h-line-strong);
+}
+
+/* Type: size and colour carry the hierarchy, weights stay at 400 to 600 */
+
+body.home h1,
+body.home h2,
+body.home h3 {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+body.home strong,
+body.home th {
+  font-weight: 600;
+}
+
+/* ---------- Hero: the copy, and one trip album ---------- */
+
+.h-hero {
+  padding: 64px 0 96px;
+}
+
+.h-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.h-hero h1 {
+  font-size: clamp(2.5rem, 4.6vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+  margin: 0 0 20px;
+}
+
+.h-lead {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--h-text-2);
+  max-width: 36rem;
+  margin: 0 0 32px;
+}
+
+.h-hero .hero-actions {
+  margin-bottom: 16px;
 }
 
 .h-hero-note,
 .h-hero .hero-mobile-note {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.5;
-  color: var(--dusk-muted);
+  color: var(--h-text-3);
   margin: 0;
-  max-width: 52ch;
+  max-width: 34rem;
 }
 
 .h-hero .hero-other {
@@ -153,227 +203,184 @@ html.os-win .h-hero .hero-other .other-win {
   display: none;
 }
 
-/* The journey: sources, then the route with its trip stops */
+/* The album window: built in HTML, the sample library's real trips */
 
-.h-journey {
-  margin-top: 40px;
+.h-album {
+  margin: 0;
 }
 
-.h-sources {
+.h-window {
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-radius: 16px;
+  box-shadow: var(--h-shadow);
+  overflow: hidden;
+}
+
+.h-window-bar {
   display: flex;
   align-items: center;
   gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-  font-size: 0.92rem;
+  height: 40px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--h-line);
+  font-size: 0.8rem;
+  color: var(--h-text-3);
 }
 
-.h-source {
+.h-dots {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px 6px 10px;
-  border: 1px solid var(--dusk-line);
-  border-radius: 999px;
-  color: var(--dusk-ink);
+  gap: 6px;
 }
 
-.h-source-plus {
-  color: var(--route);
-  font-weight: 700;
+.h-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--h-raised);
+  box-shadow: inset 0 0 0 1px var(--h-line);
 }
 
-.h-route {
-  position: relative;
+.h-window-body {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
 }
 
-.h-route-track {
-  position: relative;
-}
-
-.h-route-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 96px;
-  overflow: visible;
-}
-
-.h-route-path {
-  fill: none;
-  stroke: var(--route);
-  stroke-width: 2.5;
-  stroke-dasharray: 2 9;
-  stroke-linecap: round;
-}
-
-.h-route-mask {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-.h-stops {
+.h-album-nav {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 8px;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  border-right: 1px solid var(--h-line);
+  background: var(--h-bg);
+}
+
+.h-album-nav li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+.h-album-nav img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.h-an-name {
+  display: block;
+  color: var(--h-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.h-an-n {
+  display: block;
+  color: var(--h-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.h-album-nav .is-on {
+  background: var(--h-card);
+  box-shadow: inset 0 0 0 1px var(--h-line), 0 1px 2px rgba(31, 27, 22, 0.05);
+}
+
+.h-album-nav .is-on .h-an-name::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--h-amber);
+  vertical-align: 2px;
+}
+
+.h-album-main {
+  padding: 20px 20px 24px;
+  min-width: 0;
+}
+
+.h-album-title {
+  margin: 0 0 4px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.h-album-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 16px;
+  font-size: 0.8rem;
+  color: var(--h-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.h-in {
+  color: var(--h-text-2);
+}
+
+.h-day {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--h-text-2);
+}
+
+.h-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  position: relative;
+  gap: 4px;
+  margin-bottom: 16px;
 }
 
-.h-stop {
-  padding: 0 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.h-grid:last-child {
+  margin-bottom: 0;
 }
 
-.h-pin {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--route);
-  box-shadow: 0 0 0 5px var(--dusk);
-  margin-top: calc(var(--pin) - 8px);
-  flex: none;
-}
-
-.h-prints {
-  position: relative;
+.h-grid img {
+  display: block;
   width: 100%;
-  aspect-ratio: 5 / 4;
-  margin-top: 18px;
-}
-
-.h-prints img {
-  position: absolute;
-  left: 7%;
-  top: 6%;
-  width: 86%;
   height: auto;
-  border: 6px solid var(--print);
-  border-bottom-width: 18px;
-  border-radius: 2px;
-  box-shadow: var(--shadow-print);
-  transform: translateX(var(--x)) rotate(var(--r));
-  background: var(--print);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
 }
 
-.h-trip {
-  margin: 8px 0 10px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 10px;
-  row-gap: 0;
-  text-align: center;
-  font-size: 0.86rem;
-  color: var(--dusk-muted);
-  line-height: 1.4;
-}
-
-.h-trip strong {
-  flex-basis: 100%;
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--dusk-ink);
-}
-
-.h-albums {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-  width: 100%;
-  max-width: 220px;
-  font-size: 0.82rem;
-}
-
-.h-albums li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 10px;
-  border-radius: 6px;
-  background: rgba(244, 243, 255, 0.07);
-  color: var(--dusk-ink);
-}
-
-.h-albums li::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  flex: none;
-  background: var(--c);
-}
-
-.h-albums li::after {
-  content: "";
-  margin-left: auto;
-  width: 10px;
-  height: 6px;
-  border-left: 2px solid var(--c);
-  border-bottom: 2px solid var(--c);
-  transform: rotate(-45deg) translateY(-2px);
-}
-
-.h-album-apple { --c: #3ED3B8; }
-.h-album-proton { --c: #A58DFF; }
-
-.h-journey-caption {
-  margin: 22px 0 0;
+.h-album figcaption {
+  margin-top: 12px;
   font-size: 0.85rem;
-  color: var(--dusk-muted);
-  text-align: right;
+  color: var(--h-text-3);
 }
 
-/* The one orchestrated moment: the route draws, the prints land on it,
-   then the albums appear under each trip. */
+/* The one entrance on load: the album window rises into place */
 @media (prefers-reduced-motion: no-preference) {
-  .h-route-mask {
-    stroke-dashoffset: 1;
-    animation: h-draw 1.6s cubic-bezier(.6, .1, .3, 1) 0.2s forwards;
-  }
-  .h-pin {
-    transform: scale(0);
-    animation: h-pop 0.35s ease-out forwards;
-    animation-delay: calc(0.35s + var(--i) * 0.32s);
-  }
-  .h-prints img {
-    opacity: 0;
-    animation: h-land 0.55s cubic-bezier(.2, .8, .25, 1) forwards;
-    animation-delay: calc(0.5s + var(--i) * 0.32s);
-  }
-  .h-prints img:nth-child(2) { animation-delay: calc(0.6s + var(--i) * 0.32s); }
-  .h-prints img:nth-child(3) { animation-delay: calc(0.7s + var(--i) * 0.32s); }
-  .h-albums li {
-    opacity: 0;
-    animation: h-fade 0.4s ease-out forwards;
-    animation-delay: calc(1.9s + var(--i) * 0.12s);
-  }
-  .h-albums li + li {
-    animation-delay: calc(2s + var(--i) * 0.12s);
+  .h-window {
+    animation: h-rise 480ms var(--h-ease) 80ms both;
   }
 }
 
-@keyframes h-draw { to { stroke-dashoffset: 0; } }
-@keyframes h-pop { to { transform: scale(1); } }
-@keyframes h-land {
-  from { opacity: 0; transform: translate(var(--x), -26px) rotate(calc(var(--r) * 2.2)); }
-  to { opacity: 1; transform: translateX(var(--x)) rotate(var(--r)); }
+@keyframes h-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
-@keyframes h-fade { to { opacity: 1; } }
 
 /* ---------- Steps ---------- */
 
 .h-steps {
-  margin-top: 28px;
-  margin-bottom: 88px;
+  margin-bottom: 96px;
 }
 
 .h-steps ol {
@@ -382,70 +389,47 @@ html.os-win .h-hero .hero-other .other-win {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  position: relative;
+  border-top: 1px solid var(--h-line);
 }
 
-.h-steps ol::before {
-  content: "";
-  position: absolute;
-  left: 14px;
-  right: calc(25% - 3px);
-  top: 14px;
-  border-top: 2px dashed var(--route);
-  opacity: 0.7;
+.h-steps li + li {
+  border-left: 1px solid var(--h-line);
 }
 
 .h-steps a {
-  position: relative;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
-  font-weight: 700;
-  line-height: 1.25;
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 16px 0;
+  color: var(--h-text);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.h-steps li:first-child a {
+  padding-left: 0;
+}
+
+body.home main .h-steps a {
+  text-decoration: none;
 }
 
 .h-steps a:hover {
   text-decoration: none;
-  color: var(--link);
+  color: var(--h-amber-ink);
 }
 
 .h-step-n {
-  display: inline-grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--route);
-  color: var(--route-ink);
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-weight: 800;
-  font-size: 0.95rem;
-  flex: none;
-  box-shadow: 0 0 0 5px var(--paper);
+  color: var(--h-text-3);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
 }
 
-/* ---------- Chapters: the route continues down the left gutter ---------- */
+/* ---------- Chapters ---------- */
 
 .h-chapter {
   position: relative;
-  padding-left: 76px;
-  padding-bottom: 112px;
-}
-
-.h-chapter::before {
-  content: "";
-  position: absolute;
-  left: 21px;
-  top: 52px;
-  bottom: 12px;
-  border-left: 2px dashed var(--route);
-  opacity: 0.55;
-}
-
-.h-chapter#backup::before {
-  bottom: 120px;
+  padding-bottom: 128px;
 }
 
 .h-anchor {
@@ -454,38 +438,46 @@ html.os-win .h-hero .hero-other .other-win {
 }
 
 .h-chapter-head {
-  position: relative;
-  margin-bottom: 40px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  margin-bottom: 48px;
 }
 
 .h-chapter-head > .h-step-n {
-  position: absolute;
-  left: -76px;
-  top: 2px;
-  width: 44px;
-  height: 44px;
-  font-size: 1.3rem;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.12;
+}
+
+/* the signature: an amber pin under each chapter's number */
+.h-chapter-head > .h-step-n::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin-top: 12px;
+  border-radius: 50%;
+  background: var(--h-amber);
 }
 
 .h-chapter h2 {
-  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-  max-width: 22ch;
-  margin: 0 0 14px;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+  max-width: 24ch;
+  margin: 0 0 16px;
   text-wrap: balance;
 }
 
 .h-chapter-head p {
-  color: var(--muted);
-  font-size: 1.08rem;
-  max-width: 62ch;
+  color: var(--h-text-2);
+  font-size: 1.05rem;
+  max-width: 60ch;
   margin: 0;
 }
 
 .h-chapter h3 {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
 }
 
 .h-chapter ul {
@@ -497,7 +489,7 @@ html.os-win .h-hero .hero-other .other-win {
 }
 
 .h-more {
-  font-weight: 700;
+  font-weight: 500;
   margin-top: 8px;
 }
 
@@ -505,16 +497,16 @@ html.os-win .h-hero .hero-other .other-win {
   list-style: none;
   margin: 48px 0 0;
   padding: 24px 0 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--h-line);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  font-size: 0.97rem;
-  color: var(--muted);
+  gap: 32px;
+  font-size: 0.95rem;
+  color: var(--h-text-2);
 }
 
 .h-facts strong {
-  color: var(--ink);
+  color: var(--h-text);
 }
 
 .h-facts + .h-more {
@@ -523,19 +515,18 @@ html.os-win .h-hero .hero-other .other-win {
 
 /* 1. Sources */
 
-.h-sources-grid {
+.h-sources-grid,
+.h-dest {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px;
+  gap: 48px;
 }
 
-.h-source-col {
-  border-top: 4px solid var(--c);
-  padding-top: 18px;
+.h-source-col,
+.h-dest-col {
+  border-top: 1px solid var(--h-line-strong);
+  padding-top: 20px;
 }
-
-.h-source-col:first-child { --c: var(--app-photos); }
-.h-source-col:last-child { --c: var(--apple); }
 
 .h-source-col ul,
 .h-dest-col ul {
@@ -545,24 +536,24 @@ html.os-win .h-hero .hero-other .other-win {
 
 .h-source-col li,
 .h-dest-col li {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .h-source-col li::marker,
 .h-dest-col li::marker {
-  color: var(--c);
+  color: var(--h-text-3);
 }
 
 .h-once {
   margin: 48px 0 0;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 36px;
+  gap: 40px;
   align-items: center;
-  padding: 28px 32px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  padding: 24px;
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-radius: 16px;
 }
 
 .h-once-pair {
@@ -570,7 +561,7 @@ html.os-win .h-hero .hero-other .other-win {
   grid-template-columns: 112px 40px 112px;
   grid-template-rows: auto auto;
   column-gap: 12px;
-  row-gap: 10px;
+  row-gap: 8px;
   align-items: center;
 }
 
@@ -584,30 +575,27 @@ html.os-win .h-hero .hero-other .other-win {
   display: block;
   width: 100%;
   height: auto;
-  border: 4px solid var(--print);
-  border-bottom-width: 12px;
-  border-radius: 2px;
-  box-shadow: 0 4px 12px rgba(20, 18, 50, 0.18);
+  border-radius: 8px;
 }
 
 .h-once-print .h-tag {
   position: absolute;
-  left: 8px;
-  bottom: 16px;
+  left: 4px;
+  bottom: 4px;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.5;
   white-space: nowrap;
-  padding: 1px 6px;
+  padding: 0 6px;
   border-radius: 4px;
-  background: rgba(16, 14, 40, 0.78);
-  color: #fff;
+  background: rgba(22, 21, 19, 0.78);
+  color: #FFFFFF;
 }
 
 .h-once-join {
   grid-column: 2;
   grid-row: 1 / span 2;
-  color: var(--route);
+  color: var(--h-text-3);
   width: 40px;
   height: auto;
 }
@@ -618,46 +606,51 @@ html.os-win .h-hero .hero-other .other-win {
 }
 
 .h-once-result .h-tag {
-  background: var(--route);
-  color: var(--route-ink);
+  background: var(--h-amber);
+  color: var(--h-on-amber);
 }
 
 .h-once figcaption {
-  color: var(--muted);
+  color: var(--h-text-2);
   max-width: 56ch;
 }
 
 .h-once figcaption strong {
   display: block;
-  color: var(--ink);
+  color: var(--h-text);
   font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   margin-bottom: 4px;
 }
 
 /* 2. Trips */
 
 .h-shot {
-  margin: 0 0 56px;
+  margin: 0 0 64px;
 }
 
 .h-shot img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  box-shadow: 0 24px 48px -24px rgba(20, 18, 60, 0.45);
+  border-radius: 16px;
+  border: 1px solid var(--h-line);
+  box-shadow: var(--h-shadow);
 }
 
 .h-shot figcaption {
-  font-size: 0.9rem;
-  color: var(--muted);
+  font-size: 0.88rem;
+  color: var(--h-text-3);
   margin-top: 12px;
 }
 
+body.home .feature-shot img {
+  border-radius: 12px;
+  box-shadow: var(--h-shadow);
+}
+
 .h-chapter .feature + .feature {
-  margin-top: 56px;
+  margin-top: 64px;
 }
 
 /* 3. Albums */
@@ -671,72 +664,69 @@ html.os-win .h-hero .hero-other .other-win {
 
 .h-modes {
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .h-mode {
   position: relative;
-  padding: 18px 20px 18px 52px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  padding: 16px 20px 16px 48px;
+  border: 1px solid var(--h-line);
+  border-radius: 12px;
 }
 
 .h-mode::before {
   content: "";
   position: absolute;
   left: 20px;
-  top: 22px;
+  top: 20px;
   width: 16px;
   height: 16px;
+  box-sizing: border-box;
   border-radius: 50%;
-  border: 2px solid var(--control-line);
+  border: 1.5px solid var(--h-line-strong);
 }
 
 .h-mode-on {
-  border: 2px solid var(--ink);
-  padding: 17px 19px 17px 51px;
-  background: var(--surface);
+  background: var(--h-card);
+  border-color: var(--h-line-strong);
 }
 
 .h-mode-on::before {
-  left: 19px;
-  top: 21px;
-  border-color: var(--ink);
-  background: radial-gradient(var(--ink) 0 4px, transparent 5px);
+  border: 5px solid var(--h-text);
 }
 
 .h-mode h3 {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   margin: 0 0 4px;
 }
 
 .h-mode p {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
+  color: var(--h-text-2);
+  font-size: 0.94rem;
 }
 
 .h-album-list {
   margin: 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-radius: 16px;
   padding: 8px 8px 16px;
 }
 
 .h-album-list table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
 .h-album-list thead th {
   font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--muted);
+  font-weight: 500;
+  color: var(--h-text-3);
   text-align: left;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--line);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--h-line);
 }
 
 .h-album-list thead th:nth-child(n+2) {
@@ -744,21 +734,18 @@ html.os-win .h-hero .hero-other .other-win {
   width: 76px;
 }
 
-.h-album-list .h-col-apple { color: var(--apple); }
-.h-album-list .h-col-proton { color: var(--proton); }
-
 .h-album-list tbody th {
-  font-weight: 700;
+  font-weight: 500;
   text-align: left;
-  padding: 9px 12px;
+  padding: 8px 12px;
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
 .h-album-list tbody th img {
-  width: 52px;
-  height: 39px;
+  width: 48px;
+  height: 36px;
   object-fit: cover;
   border-radius: 4px;
   flex: none;
@@ -766,90 +753,71 @@ html.os-win .h-hero .hero-other .other-win {
 
 .h-album-list tbody td {
   text-align: center;
-  color: var(--muted);
+  color: var(--h-text-3);
   font-variant-numeric: tabular-nums;
 }
 
 .h-album-list tbody tr + tr {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--h-line);
 }
 
-.h-yes-apple,
-.h-yes-proton {
-  position: relative;
-}
-
+/* a check in the destination's colour */
 .h-yes-apple::before,
 .h-yes-proton::before {
   content: "";
   display: inline-block;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--c);
-  vertical-align: middle;
-}
-
-.h-yes-apple::after,
-.h-yes-proton::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 9px;
-  height: 5px;
-  border-left: 2px solid var(--surface);
-  border-bottom: 2px solid var(--surface);
-  transform: translate(-50%, -70%) rotate(-45deg);
+  width: 12px;
+  height: 6px;
+  border-left: 1.5px solid var(--c);
+  border-bottom: 1.5px solid var(--c);
+  transform: rotate(-45deg) translate(1px, -2px);
 }
 
 .h-yes-apple { --c: var(--apple); }
 .h-yes-proton { --c: var(--proton); }
 
-
 .h-album-list figcaption {
-  font-size: 0.88rem;
-  color: var(--muted);
+  font-size: 0.86rem;
+  color: var(--h-text-3);
   padding: 12px 12px 0;
 }
 
 /* 4. Backup */
 
-.h-dest {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px;
-}
-
-.h-dest-col {
-  border-top: 4px solid var(--c);
-  padding-top: 18px;
-}
-
-.h-dest-apple { --c: var(--apple); }
-.h-dest-proton { --c: var(--proton); }
-
 .h-dest-col h3 {
-  font-size: 1.45rem;
-  font-weight: 800;
-  margin-bottom: 18px;
+  font-size: 1.35rem;
+  margin-bottom: 16px;
 }
 
 .h-dest-col h3 span {
   display: block;
   font-family: 'Atkinson Hyperlegible Next', sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 400;
-  color: var(--muted);
+  color: var(--h-text-3);
   margin-top: 4px;
 }
 
+.h-dest-col h3::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: var(--c);
+  vertical-align: 3px;
+}
+
+.h-dest-apple { --c: var(--apple); }
+.h-dest-proton { --c: var(--proton); }
+
 .h-dest-col li {
-  color: var(--muted);
+  color: var(--h-text-2);
 }
 
 .h-dest-col li strong {
-  color: var(--ink);
+  color: var(--h-text);
 }
 
 /* Credits */
@@ -857,7 +825,7 @@ html.os-win .h-hero .hero-other .other-win {
 .h-credits {
   margin: 0 0 40px;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--h-text-3);
 }
 
 .h-credits summary {
@@ -875,16 +843,72 @@ html.os-win .h-hero .hero-other .other-win {
   margin-bottom: 4px;
 }
 
+/* ---------- Shared sections, tuned for this page ---------- */
+
+body.home .section {
+  margin-bottom: 96px;
+}
+
+body.home .section-header h2,
+body.home .cta-final h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+body.home .coming-next h2 {
+  font-size: 1.15rem;
+}
+
+body.home .plan {
+  border-color: var(--h-line);
+  border-radius: 16px;
+}
+
+body.home .plan-featured {
+  border-color: var(--h-line-strong);
+  box-shadow: var(--h-shadow);
+}
+
+body.home .plan-price {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+body.home .faq-item summary {
+  font-weight: 500;
+}
+
+body.home .cta-mid {
+  padding: 48px 0;
+  margin-bottom: 96px;
+}
+
+body.home .cta-final {
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-radius: 16px;
+  padding: 64px 24px;
+  margin-bottom: 64px;
+}
+
+body.home .cta-final p {
+  color: var(--h-text-2);
+}
+
 /* ---------- Responsive ---------- */
 
-@media (max-width: 900px) {
-  .h-hero-head {
+@media (max-width: 960px) {
+  .h-hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 48px;
   }
   .h-hero h1 {
-    max-width: 16ch;
+    max-width: 18ch;
   }
+}
+
+@media (max-width: 900px) {
   .h-albums-layout,
   .h-dest,
   .h-sources-grid {
@@ -892,57 +916,60 @@ html.os-win .h-hero .hero-other .other-win {
   }
   .h-facts {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 16px;
   }
   .h-steps ol {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 18px;
   }
-  .h-steps ol::before {
-    display: none;
+  .h-steps li:nth-child(3) {
+    border-left: 0;
+  }
+  .h-steps li:nth-child(3) a {
+    padding-left: 0;
+  }
+  .h-steps li:nth-child(n+3) {
+    border-top: 1px solid var(--h-line);
+    margin-top: 16px;
   }
 }
 
 @media (max-width: 760px) {
   .h-hero {
-    padding-top: 32px;
+    padding: 48px 0 64px;
   }
-  .h-journey {
-    margin-top: 44px;
+  .h-hero h1 {
+    font-size: 2.25rem;
   }
-  /* the route scrolls sideways, one trip at a time */
-  .h-route {
-    margin: 0 -16px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    padding: 0 16px 6px;
+  /* the album gets simpler: no album list, the Italy album alone */
+  .h-window-body {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .h-route::-webkit-scrollbar {
+  .h-album-nav {
     display: none;
   }
-  .h-route-track {
-    width: calc(4 * 68vw);
+  .h-album-main {
+    padding: 16px;
   }
-  .h-stop {
-    scroll-snap-align: center;
-  }
-  .h-journey-caption {
-    text-align: left;
+  .h-steps {
+    margin-bottom: 64px;
   }
   .h-chapter {
-    padding-left: 44px;
-    padding-bottom: 88px;
+    padding-bottom: 96px;
   }
-  .h-chapter::before {
-    left: 13px;
-    top: 36px;
+  .h-chapter-head {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 32px;
   }
   .h-chapter-head > .h-step-n {
-    left: -44px;
-    width: 28px;
-    height: 28px;
-    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+  .h-chapter-head > .h-step-n::after {
+    margin: 0;
+    order: -1;
   }
   .h-once {
     grid-template-columns: minmax(0, 1fr);
@@ -953,8 +980,6 @@ html.os-win .h-hero .hero-other .other-win {
     grid-template-columns: 96px 32px 96px;
   }
   .h-once-print .h-tag {
-    left: 4px;
-    bottom: 14px;
     font-size: 0.64rem;
   }
   .h-album-list thead th:nth-child(2),
@@ -971,12 +996,12 @@ html.os-win .h-hero .hero-other .other-win {
   .h-credits ul {
     columns: 1;
   }
+  body.home .section {
+    margin-bottom: 64px;
+  }
 }
 
 @media (max-width: 480px) {
-  .h-hero h1 {
-    font-size: 2.3rem;
-  }
   /* :where keeps this below the os-* rules in style.css that hide the other platform's download */
   .h-hero .hero-actions :where(.btn:not([hidden])),
   .cta-mid .hero-actions :where(.btn:not([hidden])),
@@ -985,84 +1010,40 @@ html.os-win .h-hero .hero-other .other-win {
     width: 100%;
     text-align: center;
   }
-  .h-sources {
-    gap: 8px;
-    font-size: 0.84rem;
+  .h-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .h-source {
-    padding: 5px 11px 5px 8px;
-    gap: 6px;
-  }
-  .h-source svg {
-    width: 16px;
-    height: 16px;
+  .h-grid img:nth-child(4) {
+    display: none;
   }
   .h-steps ol {
     grid-template-columns: minmax(0, 1fr);
   }
+  .h-steps li + li {
+    border-left: 0;
+    border-top: 1px solid var(--h-line);
+    margin-top: 12px;
+  }
+  .h-steps li a {
+    padding-left: 0;
+  }
   .h-album-list tbody th {
     gap: 8px;
     font-size: 0.9rem;
-  }
-  .h-album-list tbody th {
-    padding: 9px 6px 9px 8px;
+    padding: 8px 4px 8px 8px;
   }
   .h-album-list tbody th img {
     width: 36px;
     height: 27px;
   }
   .h-album-list thead th:nth-child(n+3) {
-    width: 50px;
+    width: 48px;
     padding-inline: 2px;
   }
 }
 
-/* ---------- Shared sections, tuned for this page ---------- */
-
-body.home .section-header h2,
-body.home .coming-next h2 {
-  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-}
-
-
-/* The closing band repeats the hero's dusk, so the page ends where it began. */
-body.home .cta-final {
-  background: var(--dusk);
-  border: 0;
-  border-radius: 18px;
-  color: var(--dusk-muted);
-  padding: 56px 24px;
-}
-
-body.home .cta-final h2 {
-  color: var(--dusk-ink);
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-body.home .cta-final p {
-  color: var(--dusk-muted);
-}
-
-body.home .cta-final .btn.h-btn-light {
-  background: var(--route);
-  border-color: var(--route);
-  color: var(--route-ink);
-}
-
-body.home .cta-final .btn.h-btn-ghost {
-  color: var(--dusk-ink);
-  border-color: var(--dusk-line);
-}
-
-body.home .cta-final .btn.h-btn-ghost:hover {
-  background: rgba(244, 243, 255, 0.08);
-}
-
-body.home .cta-final :focus-visible {
-  outline-color: var(--route);
+@media (max-width: 400px) {
+  body.home .nav {
+    gap: 12px;
+  }
 }
