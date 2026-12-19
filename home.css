@@ -26,9 +26,37 @@
   }
 }
 
+/* One primary colour on the home page: the route amber of the hero */
+body.home {
+  --brand: var(--route);
+  --brand-ink: var(--route-ink);
+  --btn-hover: #FFC062;
+}
+
+/* The header sits on the hero's dusk, edge to edge */
 body.home header.container {
   margin-bottom: 0;
   border-bottom-color: transparent;
+  background-color: var(--dusk);
+  box-shadow: 0 0 0 100vmax var(--dusk);
+  clip-path: inset(0 -100vmax);
+}
+
+body.home .brand,
+body.home .brand:hover {
+  color: var(--dusk-ink);
+}
+
+body.home .nav a:not(.btn) {
+  color: var(--dusk-muted);
+}
+
+body.home .nav a:not(.btn):hover {
+  color: var(--dusk-ink);
+}
+
+body.home :focus-visible {
+  outline-color: var(--route);
 }
 
 /* ---------- Hero ---------- */
@@ -36,7 +64,7 @@ body.home header.container {
 .h-hero {
   background: var(--dusk);
   color: var(--dusk-ink);
-  padding: 56px 0 40px;
+  padding: 32px 0 40px;
   overflow: hidden;
 }
 
@@ -52,7 +80,7 @@ body.home header.container {
   font-size: clamp(2.5rem, 5.4vw, 4.25rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
-  max-width: 14ch;
+  max-width: 15ch;
   margin: 0;
 }
 
@@ -128,7 +156,7 @@ html.os-win .h-hero .hero-other .other-win {
 /* The journey: sources, then the route with its trip stops */
 
 .h-journey {
-  margin-top: 64px;
+  margin-top: 40px;
 }
 
 .h-sources {
