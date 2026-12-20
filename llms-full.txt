@@ -200,6 +200,8 @@ You keep the Lifetime licence (the first paid year includes it). Manual imports 
 No — it goes down. The first year is billed at the full price (e.g. USD 25), and every renewal after that is automatically 50% off (USD 12.50 per year; EUR 20 → EUR 10, GBP 20 → GBP 10, CHF 20 → CHF 10). Nothing for you to do; it renews at half price until you cancel.
 **How do I cancel or get a refund?**
 Cancel any time from the app's "Manage subscription" button; the plan runs to the end of the paid year. For a refund, email [hello@takepho.com](mailto:hello@takepho.com) and we will sort it out.
+**Can I use it with an AI assistant like Claude?**
+Yes. Turn on Settings → Agent access (MCP) and Claude or another MCP client can search your library by date, place, album or people, show photos, open them in Google Photos, Apple Photos or Proton Photos, and check imports and syncs. It is off by default, protected by a token you create, and runs only on your computer or NAS. Searching works on Lite; starting or pausing a sync needs a plan. To install the app with an AI coding agent, point it at [takepho.com/install.md](https://takepho.com/install.md).
 
 ## See your trips with sample photos, then try it on your own.
 The demo runs in your browser. The app is free to download, and Lite needs no account.
@@ -395,7 +397,7 @@ volumes:
   timeline-models: {}
 ```
 
-Then `docker compose up -d` and open `http://<nas-address>:8080` in your browser. The example uses `:latest`, which always points at the newest release; every release also has a pinned tag, e.g. `ghcr.io/ecyshor/takepho:1.5.0` and `ghcr.io/ecyshor/takepho-cuda:1.5.0`.
+Then `docker compose up -d` and open `http://<nas-address>:8080` in your browser. The example uses `:latest`, which always points at the newest release; every release also has a pinned tag, e.g. `ghcr.io/ecyshor/takepho:1.6.0` and `ghcr.io/ecyshor/takepho-cuda:1.6.0`.
 
 ## Folders
 - `/data`: the library database, thumbnails and indexes. Back this up.
