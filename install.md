@@ -337,7 +337,7 @@ Tell the user these steps; they need a human:
    photos, open them in Google Photos / Apple Photos / Proton Photos and check
    imports and sync; it is off by default and token-protected (desktop:
    `http://127.0.0.1:47823/api/mcp`, Docker: `http://<host>:<port>/api/mcp`, see
-   https://takepho.com/self-host/). Available from the release after 1.5.0 — if
+   https://takepho.com/self-host/). Available from version 1.6.0 — if
    the card isn't there, update the app.
 
 ## Report back
