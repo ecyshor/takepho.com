@@ -7,7 +7,8 @@
 
 # Find every trip in your photos, and keep each one as an album.
 Takeout Photo reads your Google Photos Takeout and, on a Mac, your Apple Photos library. It finds your holidays and day trips, shows each one on a map and day by day, and turns it into an album in Apple Photos and Proton Photos, copying your Google photos across. It all runs on your computer.
-[Open the live demo](https://takepho.com/demo/#/timeline) [Download for Mac](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg) [Download for Windows](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe)
+[Open the live demo](https://takepho.com/demo/#/timeline)
+Install with your AI assistant — paste this one line into Claude Code, Codex, Cursor or another AI coding assistant: `Install Takeout Photo by following https://takepho.com/install.md`. It installs the Mac or Windows app, or Docker on a NAS, and checks the download. Or download it yourself: [Download for Mac](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg) [Download for Windows](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe).
 The demo uses sample photos and needs no install. The app is free to download, and Lite is free for the last year of your photos. Mac: Apple silicon, macOS 12+; Windows 10/11; [NAS with Docker](https://takepho.com/self-host/); [Windows portable zip](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64.zip).
 
 ## Bring in your Google and Apple photos
@@ -81,8 +82,23 @@ The same run that builds the albums copies your Google photos across in full ori
 - **Pause and resume.** Progress and time left are shown; an interrupted run carries on at the next start.
 - **After every new export.** Turn on automatic sync and new Google photos go across after each import.
 - **Files without a date** are flagged before they go anywhere, with one-click date suggestions.
+## Ask your AI assistant about your photos
+Since 1.6.0 the app can run a local MCP server: turn on Settings → Agent access (MCP) and Claude, or any MCP client, can search your library, show photos and open them where they live. It is off by default, protected by a token you create — on the desktop it listens on `http://127.0.0.1:47823/api/mcp`, and Docker installs serve it too.
+### Ask it things like
+- "Find the photos from Lisbon in 2023 and open the best one in Google Photos"
+- "Which trips did we take with Emma last year?"
+- "Is the Proton sync finished?"
+### Set it up in three steps
+1. Turn on Settings → Agent access (MCP).
+2. Generate a token.
+3. Paste the command shown there into Claude Code, or add the JSON config to your MCP client.
+- **Search your library.** By date, place, album, people (Google face tags), favourites and text. List trips and library stats, and check imports and sync status.
+- **Open a photo where it lives.** The assistant shows the photo and every link to it — Google Photos, Apple Photos (opens in the Photos app on the Mac) and Proton Photos — and you choose one.
+- **Act, on a paid plan.** Start, pause or resume the Proton sync, and check Apple Photos for new photos. Search and viewing work on Lite.
+Your photos stay on your computer. The one exception is what the assistant itself is shown: a photo it views, and the search results, go to the assistant's provider as part of your conversation with it.
+
 The timeline, the trips and the Proton Photos albums are all in the live demo, with sample photos.
-[Open the live demo](https://takepho.com/demo/#/timeline) [Download for Mac](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg) [Download for Windows](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe)
+[Open the live demo](https://takepho.com/demo/#/timeline) · Install with your AI assistant: `Install Takeout Photo by following https://takepho.com/install.md` · Or download it yourself: [Download for Mac](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg) [Download for Windows](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe)
 
 ## Pricing
 Start free: the demo and the sample library in the app need no account, and Lite is free for the last year of your photos. Lifetime and Yearly unlock your whole library, the trip albums and backups, and the Activities app. Updates are free for everyone.
@@ -200,12 +216,14 @@ You keep the Lifetime licence (the first paid year includes it). Manual imports 
 No — it goes down. The first year is billed at the full price (e.g. USD 25), and every renewal after that is automatically 50% off (USD 12.50 per year; EUR 20 → EUR 10, GBP 20 → GBP 10, CHF 20 → CHF 10). Nothing for you to do; it renews at half price until you cancel.
 **How do I cancel or get a refund?**
 Cancel any time from the app's "Manage subscription" button; the plan runs to the end of the paid year. For a refund, email [hello@takepho.com](mailto:hello@takepho.com) and we will sort it out.
+**Can an AI assistant install it for me?**
+Yes. Give your AI coding assistant this one line: `Install Takeout Photo by following https://takepho.com/install.md`. It covers the Mac app, the Windows app and Docker on a NAS or home server, and it checks the install when it finishes. It asks before anything that needs you — the SmartScreen click on Windows, signing in, choosing what to import. The guide it follows is [takepho.com/install.md](https://takepho.com/install.md).
 **Can I use it with an AI assistant like Claude?**
-Yes. Turn on Settings → Agent access (MCP) and Claude or another MCP client can search your library by date, place, album or people, show photos, open them in Google Photos, Apple Photos or Proton Photos, and check imports and syncs. It is off by default, protected by a token you create, and runs only on your computer or NAS. Searching works on Lite; starting or pausing a sync needs a plan. To install the app with an AI coding agent, point it at [takepho.com/install.md](https://takepho.com/install.md).
+Yes. Turn on Settings → Agent access (MCP) and Claude or another MCP client can search your library by date, place, album or people, show photos, open them in Google Photos, Apple Photos or Proton Photos, and check imports and syncs. It is off by default, protected by a token you create, and runs only on your computer or NAS. Searching works on Lite; starting or pausing a sync needs a plan. See the "Ask your AI assistant about your photos" chapter above for example prompts and the setup.
 
 ## See your trips with sample photos, then try it on your own.
 The demo runs in your browser. The app is free to download, and Lite needs no account.
-[Open the live demo](https://takepho.com/demo/#/timeline) [Download for Mac](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg) [Download for Windows](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe)
+[Open the live demo](https://takepho.com/demo/#/timeline) · Install with your AI assistant: `Install Takeout Photo by following https://takepho.com/install.md` · Or download it yourself: [Download for Mac](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg) [Download for Windows](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe)
 
 ---
 
