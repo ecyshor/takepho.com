@@ -97,6 +97,7 @@
             <li><a href="#configuration">Configuration</a></li>
             <li><a href="#nvidia-gpu">NVIDIA GPU</a></li>
             <li><a href="#access-and-security">Access and security</a></li>
+            <li><a href="#agent-access-mcp">Agent access (MCP)</a></li>
             <li><a href="#google-sign-in-and-strava-at-naslocal8080">Google sign-in and Strava at http://nas.local:8080</a></li>
             <li><a href="#updating">Updating</a></li>
             <li><a href="#backups">Backups</a></li>
@@ -460,6 +461,41 @@
           pass the original scheme/host at all, set <code>PUBLIC_URL</code> to the browser-facing origin
           (e.g. <code>PUBLIC_URL=https://photos.example.com</code> in <code>backend.env</code>) — OAuth
           redirect and <code>return_to</code> URLs are then built from it.</p>
+        </section>
+
+        <section class="section">
+          <h2 id="agent-access-mcp">Agent access (MCP)</h2>
+          <p>AI assistants (Claude Code, Claude Desktop, other MCP clients) can search your
+          library, view photos and open them where they live (Google Photos, Apple Photos,
+          Proton Photos) through the Model Context Protocol endpoint at <strong><code>/api/mcp</code></strong>.
+          It is <strong>off by default</strong> and protected by a bearer token.</p>
+          <p>Enable it either in the app (<strong>Settings → Agent access (MCP)</strong>: toggle on,
+          then &quot;Generate token&quot; — the token is shown once) or from <code>backend.env</code>:</p>
+          <pre><code>MCP_ENABLED=true
+          MCP_TOKEN=replace-with-a-long-random-value</code></pre>
+          <p>Generate a token with e.g. <code>openssl rand -hex 32</code>. The env vars win over the
+          UI setting, which is handy for headless installs; without them the UI setting
+          applies. Then <code>docker compose up -d</code> again.</p>
+          <p>The endpoint URL is the same origin as the app, behind the bundled nginx on the
+          compose port — <code>http://&lt;nas-host&gt;:8080/api/mcp</code> (or <code>https://photos.example.com/api/mcp</code>
+          behind your reverse proxy). Connect a client with the snippet the Settings card
+          shows, e.g.:</p>
+          <pre><code>claude mcp add --transport http takepho http://&lt;nas-host&gt;:8080/api/mcp \
+            --header &quot;Authorization: Bearer &lt;token&gt;&quot;</code></pre>
+          <p>Security notes:</p>
+          <ul>
+          <li>The bearer token is the <strong>only</strong> auth on <code>/api/mcp</code> (MCP clients cannot do the
+          Google sign-in cookie flow, so the endpoint authenticates by token instead) —
+          treat it like a password and never commit it. Regenerating it in Settings
+          invalidates every configured client until you update them.</li>
+          <li>Keep the install on the LAN or a VPN. If you expose it beyond the LAN, put an
+          <strong>HTTPS reverse proxy</strong> in front (plain <code>http://</code> over the internet would send
+          the bearer token in the clear); the proxy must forward <code>/api/mcp</code> like any
+          other <code>/api/</code> path.</li>
+          <li>Read tools respect the licence: on an unlicensed (Lite) install clients only
+          see the free-tier window; actions (cancel a run, start/pause/resume a sync,
+          check Apple Photos) require a licence.</li>
+          </ul>
         </section>
 
         <section class="section">
