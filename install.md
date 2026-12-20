@@ -331,6 +331,14 @@ Tell the user these steps; they need a human:
    Google or Apple and buy it there. A NAS install counts as one of the account's
    2 devices and needs internet at least once a month to refresh the licence.
    Pricing: https://takepho.com/#pricing
+5. **Connect an AI assistant (optional)**: **Settings → Agent access (MCP)** — turn
+   it on, generate a token, copy the Claude Code command shown there (or the JSON
+   config for other MCP clients). It lets the assistant search the library, show
+   photos, open them in Google Photos / Apple Photos / Proton Photos and check
+   imports and sync; it is off by default and token-protected (desktop:
+   `http://127.0.0.1:47823/api/mcp`, Docker: `http://<host>:<port>/api/mcp`, see
+   https://takepho.com/self-host/). Available from the release after 1.5.0 — if
+   the card isn't there, update the app.
 
 ## Report back
 
@@ -340,4 +348,6 @@ Finish with a short report for the user:
 - where it is: the app location, or the URL and the install folder with
   `compose.yaml`, `.env` and `backend.env`;
 - the verification result (signature check / version / `/health`);
-- what is left for them: SmartScreen click (Windows), sign-in, import, plan.
+- what is left for them: SmartScreen click (Windows), sign-in, import, plan;
+- AI-assistant access (MCP) only if the user asked for it — otherwise don't
+  mention it.
