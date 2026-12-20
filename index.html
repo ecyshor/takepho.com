@@ -339,100 +339,55 @@
   </header>
 
   <main>
-    <!-- Hero: photos from two sources become trips, trips become albums -->
+    <!-- Hero: the copy, and the result the app produces: a trip album -->
     <section class="h-hero" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="h-hero-head">
-          <h1 id="hero-title">Find every trip in your photos, and keep each one as an album.</h1>
-          <div class="h-hero-side">
-            <p class="h-lead">Takeout Photo reads your Google Photos Takeout and, on a Mac, your Apple Photos library. It finds your holidays and day trips, shows each one on a map and day by day, and turns it into an album in Apple Photos and Proton Photos, copying your Google photos across. It all runs on your computer.</p>
-            <div class="hero-actions" id="download">
-              <a href="/demo/#/timeline" class="btn btn-demo h-btn-light" data-analiza-click="hero-demo">Open the live demo</a>
-              <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg" class="btn btn-secondary h-btn-ghost dl-mac" data-analiza-click="hero-download-mac">Download for Mac</a>
-              <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe" class="btn btn-secondary h-btn-ghost dl-win" data-analiza-click="hero-download-win">Download for Windows</a>
-              <button type="button" class="btn btn-secondary h-btn-ghost dl-send" data-analiza-click="hero-send-link" hidden>Send the link to my computer</button>
-            </div>
-            <p class="h-hero-note">The demo uses sample photos and needs no install. The app is free to download, and Lite is free for your 5 most recent holidays. <span class="hero-other">Also for <a class="other-win" data-analiza-click="hero-other-win" href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe">Windows</a><a class="other-mac" data-analiza-click="hero-other-mac" href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg">Mac</a>, or a <a href="/self-host/" data-analiza-click="hero-nas">NAS with Docker</a>.</span></p>
-            <p class="hero-mobile-note">Takeout Photo is a desktop app for Mac and Windows. Try the <a href="/demo/" data-analiza-click="hero-mobile-demo">demo</a> here, then install it on your computer.</p>
+      <div class="container h-hero-grid">
+        <div class="h-hero-copy">
+          <h1 id="hero-title">Find every trip in your photos, and keep each one as an album</h1>
+          <p class="h-lead">Takeout Photo reads your Google Photos Takeout and, on a Mac, your Apple Photos library. It finds your holidays and day trips, shows each one on a map and day by day, and turns it into an album in Apple Photos and Proton Photos, copying your Google photos across. It all runs on your computer.</p>
+          <div class="hero-actions" id="download">
+            <a href="/demo/#/timeline" class="btn btn-demo" data-analiza-click="hero-demo">Open the live demo</a>
+            <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg" class="btn btn-secondary dl-mac" data-analiza-click="hero-download-mac">Download for Mac</a>
+            <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe" class="btn btn-secondary dl-win" data-analiza-click="hero-download-win">Download for Windows</a>
+            <button type="button" class="btn btn-secondary dl-send" data-analiza-click="hero-send-link" hidden>Send the link to my computer</button>
           </div>
+          <p class="h-hero-note">The demo uses sample photos and needs no install. The app is free to download, and Lite is free for your 5 most recent holidays. <span class="hero-other">Also for <a class="other-win" data-analiza-click="hero-other-win" href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe">Windows</a><a class="other-mac" data-analiza-click="hero-other-mac" href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg">Mac</a>, or a <a href="/self-host/" data-analiza-click="hero-nas">NAS with Docker</a></span></p>
+          <p class="hero-mobile-note">Takeout Photo is a desktop app for Mac and Windows. Try the <a href="/demo/" data-analiza-click="hero-mobile-demo">demo</a> here, then install it on your computer</p>
         </div>
 
-        <div class="h-journey" role="img" aria-label="Photos from a Google Takeout and an Apple Photos library sorted into four trips: Lisbon, August 2024, 150 photos; Italy, April 2025, 240 photos; Barcelona, May to June 2025, 125 photos; Paris, July 2025, 100 photos. Each trip is an album in Apple Photos and in Proton Photos.">
-          <div class="h-sources" aria-hidden="true">
-            <span class="h-source"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M2 8h16M7 2.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Google Takeout</span>
-            <span class="h-source-plus">+</span>
-            <span class="h-source"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="3.5" width="15" height="13" rx="3" stroke="currentColor" stroke-width="1.6"/><circle cx="7.5" cy="8" r="1.6" fill="currentColor"/><path d="M3.5 15l4.5-4 3 2.5 3-3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Apple Photos library</span>
-          </div>
-
-          <div class="h-route" aria-hidden="true">
-            <div class="h-route-track">
-            <svg class="h-route-line" viewBox="0 0 1000 96" preserveAspectRatio="none">
-              <defs>
-                <mask id="route-reveal" maskUnits="userSpaceOnUse">
-                  <path class="h-route-mask" d="M-20 30 C 60 30, 80 14, 125 14 S 250 74, 375 74 S 520 34, 625 34 S 760 86, 875 86 S 980 60, 1020 60" stroke="#fff" stroke-width="12" fill="none" pathLength="1"/>
-                </mask>
-              </defs>
-              <path d="M-20 30 C 60 30, 80 14, 125 14 S 250 74, 375 74 S 520 34, 625 34 S 760 86, 875 86 S 980 60, 1020 60" mask="url(#route-reveal)" class="h-route-path" vector-effect="non-scaling-stroke"/>
-            </svg>
-
-            <ol class="h-stops">
-              <li class="h-stop" style="--pin:14px; --i:0">
-                <span class="h-pin"></span>
-                <div class="h-prints">
-                  <img src="/img/trips/lisbon-2.webp" alt="" width="560" height="420" style="--r:-7deg; --x:-14px">
-                  <img src="/img/trips/lisbon-5.webp" alt="" width="560" height="420" style="--r:5deg; --x:14px">
-                  <img src="/img/trips/lisbon-4.webp" alt="" width="560" height="420" style="--r:-1deg; --x:0px">
+        <figure class="h-album">
+          <div class="h-window" role="img" aria-label="The trip album Holiday Italy, April 2025: 240 photos from April 9 to 17, 2025, in Apple Photos and Proton Photos, with photos from Rome and Florence. Beside it, the other trip albums from the sample library: Paris, July 2025, 100 photos; Barcelona, May 2025, 125 photos; Lisbon, August 2024, 150 photos; and a day trip to Bern, February 2024, 16 photos.">
+            <div class="h-window-bar" aria-hidden="true"><span class="h-dots"><i></i><i></i><i></i></span><span>Trip albums</span></div>
+            <div class="h-window-body" aria-hidden="true">
+              <ul class="h-album-nav">
+                    <li><img src="/img/trips/paris-2.webp" alt="" width="560" height="420"><span><span class="h-an-name">Holiday Paris, France – July 2025</span><span class="h-an-n">100 photos</span></span></li>
+                    <li><img src="/img/trips/barcelona-3.webp" alt="" width="560" height="420"><span><span class="h-an-name">Holiday Barcelona, Spain – May 2025</span><span class="h-an-n">125 photos</span></span></li>
+                    <li class="is-on"><img src="/img/trips/rome-4.webp" alt="" width="560" height="420"><span><span class="h-an-name">Holiday Italy – April 2025</span><span class="h-an-n">240 photos</span></span></li>
+                    <li><img src="/img/trips/lisbon-2.webp" alt="" width="560" height="420"><span><span class="h-an-name">Holiday Lisbon, Portugal – August 2024</span><span class="h-an-n">150 photos</span></span></li>
+                    <li><img src="/img/trips/bern-2.webp" alt="" width="560" height="420"><span><span class="h-an-name">Day trip Bern, Switzerland – February 2024</span><span class="h-an-n">16 photos</span></span></li>
+              </ul>
+              <div class="h-album-main">
+                <p class="h-album-title">Holiday Italy – April 2025</p>
+                <p class="h-album-meta"><span>Apr 9–17, 2025</span><span>240 photos</span><span class="h-in">In Apple Photos and Proton Photos</span></p>
+                <p class="h-day">Rome</p>
+                <div class="h-grid">
+                      <img src="/img/trips/rome-4.webp" alt="" width="560" height="420">
+                      <img src="/img/trips/rome-1.webp" alt="" width="560" height="380">
+                      <img src="/img/trips/rome-3.webp" alt="" width="560" height="420">
+                      <img src="/img/trips/rome-5.webp" alt="" width="560" height="477">
                 </div>
-                <p class="h-trip"><strong>Lisbon</strong> <span>Aug 2–8, 2024</span> <span>150 photos</span></p>
-                <ul class="h-albums">
-                  <li class="h-album-apple">Apple Photos album</li>
-                  <li class="h-album-proton">Proton Photos album</li>
-                </ul>
-              </li>
-              <li class="h-stop" style="--pin:74px; --i:1">
-                <span class="h-pin"></span>
-                <div class="h-prints">
-                  <img src="/img/trips/rome-3.webp" alt="" width="560" height="420" style="--r:6deg; --x:14px">
-                  <img src="/img/trips/florence-1.webp" alt="" width="560" height="420" style="--r:-6deg; --x:-12px">
-                  <img src="/img/trips/rome-4.webp" alt="" width="560" height="420" style="--r:1deg; --x:0px">
+                <p class="h-day">Florence</p>
+                <div class="h-grid">
+                      <img src="/img/trips/florence-1.webp" alt="" width="560" height="420">
+                      <img src="/img/trips/florence-2.webp" alt="" width="560" height="401">
+                      <img src="/img/trips/florence-4.webp" alt="" width="560" height="420">
+                      <img src="/img/trips/florence-3.webp" alt="" width="560" height="402">
                 </div>
-                <p class="h-trip"><strong>Italy</strong> <span>Apr 9–17, 2025</span> <span>240 photos</span></p>
-                <ul class="h-albums">
-                  <li class="h-album-apple">Apple Photos album</li>
-                  <li class="h-album-proton">Proton Photos album</li>
-                </ul>
-              </li>
-              <li class="h-stop" style="--pin:34px; --i:2">
-                <span class="h-pin"></span>
-                <div class="h-prints">
-                  <img src="/img/trips/barcelona-3.webp" alt="" width="560" height="420" style="--r:-5deg; --x:-12px">
-                  <img src="/img/trips/barcelona-2.webp" alt="" width="560" height="420" style="--r:7deg; --x:14px">
-                  <img src="/img/trips/barcelona-4.webp" alt="" width="560" height="420" style="--r:-2deg; --x:0px">
-                </div>
-                <p class="h-trip"><strong>Barcelona</strong> <span>May 29 – Jun 3, 2025</span> <span>125 photos</span></p>
-                <ul class="h-albums">
-                  <li class="h-album-apple">Apple Photos album</li>
-                  <li class="h-album-proton">Proton Photos album</li>
-                </ul>
-              </li>
-              <li class="h-stop" style="--pin:86px; --i:3">
-                <span class="h-pin"></span>
-                <div class="h-prints">
-                  <img src="/img/trips/paris-3.webp" alt="" width="560" height="420" style="--r:6deg; --x:12px">
-                  <img src="/img/trips/paris-1.webp" alt="" width="560" height="420" style="--r:-6deg; --x:-14px">
-                  <img src="/img/trips/paris-2.webp" alt="" width="560" height="420" style="--r:2deg; --x:0px">
-                </div>
-                <p class="h-trip"><strong>Paris</strong> <span>Jul 18–22, 2025</span> <span>100 photos</span></p>
-                <ul class="h-albums">
-                  <li class="h-album-apple">Apple Photos album</li>
-                  <li class="h-album-proton">Proton Photos album</li>
-                </ul>
-              </li>
-            </ol>
+              </div>
             </div>
           </div>
-          <p class="h-journey-caption" aria-hidden="true">Four trips from the sample library in the <a href="/demo/#/timeline" data-analiza-click="hero-journey-demo" tabindex="-1">live demo</a>.</p>
-        </div>
+          <figcaption>A trip album from the sample library. <a href="/demo/#/timeline" data-analiza-click="hero-journey-demo">See its trips in the live demo</a></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -472,7 +427,7 @@
             <ul>
               <li>Give the app access to your Photos library once, and your Apple photos join the same timeline</li>
               <li>Photos kept in iCloud are shown from their previews; originals download only if you allow it</li>
-              <li>New photos come in with <em>Check for new photos</em> on Lifetime, or by themselves on Yearly</li>
+              <li>New photos come in with &ldquo;Check for new photos&rdquo; on Lifetime, or by themselves on Yearly</li>
               <li>Hidden photos stay out unless you include them</li>
             </ul>
           </div>
@@ -486,7 +441,7 @@
             <span class="h-once-print h-once-result"><img src="/img/trips/bern-3.webp" alt="" width="560" height="420" loading="lazy" decoding="async"><span class="h-tag">Shown once</span></span>
           </div>
           <figcaption>
-            <strong>Each moment once.</strong> When the same photo is in your Takeout and in Apple Photos, it shows up once, with your Google albums, description and people added to the Apple copy. Matching works even when dates are off by a time zone or the files differ.
+            <strong>Each moment once</strong> When the same photo is in your Takeout and in Apple Photos, it shows up once, with your Google albums, description and people added to the Apple copy. Matching works even when dates are off by a time zone or the files differ.
           </figcaption>
         </figure>
       </section>
@@ -661,7 +616,7 @@
       <section class="section" id="pricing">
         <div class="section-header">
           <h2>Pricing</h2>
-          <p>Start free: the demo and the sample library in the app need no account, and Lite is free for your 5 most recent holidays. Lifetime and Yearly unlock your whole library, the trip albums and backups, and the Activities app. Updates are free for everyone.</p>
+          <p>Start free: the demo and the sample library in the app need no account, and Lite is free for your 5 most recent holidays. Lifetime and Yearly include your whole library, the trip albums and backups, and the Activities app. Updates are free for everyone.</p>
         </div>
         <div class="plans">
           <div class="plan">
@@ -684,7 +639,7 @@
               <li>Your whole library: every trip, every photo, from your Takeout and your whole Apple Photos library.</li>
               <li>Trip albums and backups in Proton Photos and, on the Mac, Apple Photos.</li>
               <li>Activities: your photos on your Strava, Komoot and Garmin Connect routes.</li>
-              <li>Import your Takeout from a folder, a Google Drive link, read-only Google sign-in, or a Proton Drive folder; <em>Check for new photos</em> brings in what is new in Apple Photos.</li>
+              <li>Import your Takeout from a folder, a Google Drive link, read-only Google sign-in, or a Proton Drive folder; &ldquo;Check for new photos&rdquo; brings in what is new in Apple Photos.</li>
               <li>A newer Takeout export rebuilds the library, and your edits (hidden photos, trip names and notes, homes, people) are kept.</li>
               <li>All app updates included.</li>
             </ul>
@@ -882,13 +837,13 @@
 
       <!-- Closing call to action -->
       <section class="cta-final">
-        <h2>See your trips with sample photos, then try it on your own.</h2>
+        <h2>See your trips with sample photos, then try it on your own</h2>
         <p>The demo runs in your browser. The app is free to download, and Lite needs no account.</p>
         <div class="hero-actions">
-          <a href="/demo/#/timeline" class="btn btn-demo h-btn-light" data-analiza-click="final-demo">Open the live demo</a>
-          <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg" class="btn btn-secondary h-btn-ghost dl-mac" data-analiza-click="final-download-mac">Download for Mac</a>
-          <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe" class="btn btn-secondary h-btn-ghost dl-win" data-analiza-click="final-download-win">Download for Windows</a>
-          <button type="button" class="btn btn-secondary h-btn-ghost dl-send" data-analiza-click="final-send-link" hidden>Send the link to my computer</button>
+          <a href="/demo/#/timeline" class="btn btn-demo" data-analiza-click="final-demo">Open the live demo</a>
+          <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg" class="btn btn-secondary dl-mac" data-analiza-click="final-download-mac">Download for Mac</a>
+          <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe" class="btn btn-secondary dl-win" data-analiza-click="final-download-win">Download for Windows</a>
+          <button type="button" class="btn btn-secondary dl-send" data-analiza-click="final-send-link" hidden>Send the link to my computer</button>
         </div>
       </section>
 
@@ -911,6 +866,10 @@
           <li><a href="https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_del_Sagrado_Coraz%C3%B3n,_Par%C3%ADs,_Francia,_2022-10-30,_DD_20.jpg">Basílica del Sagrado Corazón, París, Francia, 2022-10-30, DD 20</a> by Diego Delso, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
           <li><a href="https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Santa_Mar%C3%ADa_la_Mayor,_Roma,_Italia,_2022-09-16,_DD_01.jpg">Basílica de Santa María la Mayor, Roma, Italia, 2022-09-16, DD 01</a> by Diego Delso, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
           <li><a href="https://commons.wikimedia.org/wiki/File:Bridge_Umberto_I_in_Rome.jpg">Bridge Umberto I in Rome</a> by Livioandronico2013, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Back_of_the_chariot_of_Vittoriano_(Rome)_at_Night.jpg">Back of the chariot of Vittoriano (Rome) at Night</a> by Livioandronico2013, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Abside_of_Sant%27Anselmo_all%27Aventino_(Rome).jpg">Abside of Sant&rsquo;Anselmo all&rsquo;Aventino (Rome)</a> by Livioandronico2013, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Boar_hercules_and_cacus_florence.jpg">Boar hercules and cacus florence</a> by Jebulon, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Architectural_detail_in_Florence_(61387).jpg">Architectural detail in Florence (61387)</a> by Rhododendrites, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a></li>
         </ul>
       </details>
     </div>
