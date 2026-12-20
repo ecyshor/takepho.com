@@ -388,7 +388,7 @@ html.os-win .h-hero .hero-other .other-win {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   border-top: 1px solid var(--h-line);
 }
 
@@ -1045,5 +1045,172 @@ body.home .cta-final p {
 @media (max-width: 400px) {
   body.home .nav {
     gap: 12px;
+  }
+}
+
+/* ---------- AI install prompt box (hero, mid CTA, platforms, final CTA) ---------- */
+
+.hero-install {
+  scroll-margin-top: 84px;
+}
+
+.ai-install {
+  margin: 0 0 12px;
+  max-width: 34rem;
+}
+
+.ai-install-compact {
+  max-width: 32rem;
+}
+
+.cta-mid .ai-install,
+.cta-final .ai-install {
+  margin: 20px auto;
+}
+
+.platform-ai {
+  margin: 32px 0 0;
+}
+
+/* the p rules in style.css (.cta-mid p, .cta-final p) and above
+   (body.home .cta-final p) are beaten by type + source order here */
+body.home p.ai-install-label {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--h-text-2);
+  max-width: none;
+}
+
+body.home p.ai-install-hint {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--h-text-3);
+  max-width: 34rem;
+}
+
+.ai-install-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  background: var(--h-card);
+  border: 1px solid var(--h-line-strong);
+  border-radius: 12px;
+}
+
+.ai-install-cmd {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--h-text);
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.ai-install-copy {
+  flex: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 7px 14px;
+  color: var(--h-text);
+  background: var(--h-raised);
+  border: 1px solid var(--h-line-strong);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 150ms var(--h-ease), border-color 150ms var(--h-ease), color 150ms var(--h-ease);
+}
+
+.ai-install-copy:hover {
+  background: var(--h-bg);
+  border-color: var(--h-text-3);
+}
+
+.ai-install-copy.is-copied {
+  background: var(--h-amber);
+  border-color: var(--h-amber);
+  color: var(--h-on-amber);
+}
+
+.hero-alt-label {
+  flex-basis: 100%;
+  font-size: 0.88rem;
+  color: var(--h-text-3);
+}
+
+html.os-mobile .hero-alt-label {
+  display: none;
+}
+
+/* ---------- 5. AI assistant (MCP) ---------- */
+
+.h-ai-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+
+.h-ai-card {
+  background: var(--h-card);
+  border: 1px solid var(--h-line);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+
+.h-ai-card p {
+  margin: 0 0 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--h-text-2);
+}
+
+.h-ai-card p:last-child {
+  margin-bottom: 0;
+}
+
+.h-ai-card p::before {
+  content: "›";
+  margin-right: 8px;
+  color: var(--h-amber-ink);
+}
+
+.h-ai-setup ol {
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--h-text-2);
+}
+
+.h-ai-setup li {
+  margin-bottom: 8px;
+}
+
+.h-ai-setup li strong {
+  color: var(--h-text);
+}
+
+body.home p.h-ai-privacy {
+  margin: 32px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--h-text-3);
+  max-width: 70ch;
+}
+
+/* kept after the base rules above: same specificity, later in source */
+@media (max-width: 900px) {
+  .h-ai-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
   }
 }

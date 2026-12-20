@@ -4,11 +4,11 @@
 
 ## Download
 
+- [Install with an AI assistant](https://takepho.com/install.md) — the default install path: give your AI coding agent the one-liner `Install Takeout Photo by following https://takepho.com/install.md`. It installs the Mac app, the Windows app, or Docker on a NAS, home server or Linux machine, and verifies the install; it asks before anything that needs the user (the SmartScreen click on Windows, signing in, choosing what to import).
 - [Download for Mac](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg): the latest release as a .dmg. Apple silicon (arm64) only, macOS 12 (Monterey) or later, signed with an Apple Developer ID and notarized. The app updates itself (Sparkle; "Check for Updates…" menu, automatic checks can be turned off in Settings → Updates). [Release notes](https://github.com/ecyshor/takepho.com/releases).
 - [Download for Windows](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe): the latest release as an installer (.exe); a portable [TakeoutPhoto-windows-x64.zip](https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64.zip) is also available. Windows 10 or 11, 64-bit. The Windows app isn't code-signed yet, so the first launch shows "Windows protected your PC" — click "More info", then "Run anyway". The installed app updates itself automatically (checks daily in Settings → Updates and installs when the app quits; updates are EdDSA-verified like the Mac feed), while the portable zip doesn't — new versions are on the [releases page](https://github.com/ecyshor/takepho.com/releases).
 - Free to download and explore: the sample library in the app or the [read-only demo](https://takepho.com/demo/). **Lite (free)** imports your own Takeout manually (a local folder of .tgz/.zip archives) and shows the last year of your photos in the photo timeline — no account needed; a paid plan unlocks the whole library (see Pricing).
 - Self-host on a NAS: run the Docker image with Docker Compose on your home server or NAS and open it in the browser on your network. See [Self-hosting](https://takepho.com/self-host/).
-- [Install with an AI agent](https://takepho.com/install.md): step-by-step install instructions written for AI coding agents - the Mac app, the Windows app, or Docker on a NAS, home server or Linux machine. Tell the agent: "Install Takeout Photo by following https://takepho.com/install.md".
 
 ## Self-hosting on a NAS
 
@@ -24,6 +24,14 @@
 3. On a Mac, add your Apple Photos library too: grant access once and its photos join the same timeline (photos kept in iCloud are shown from their previews; originals download only if you allow it). When the same photo is in your Takeout and in Apple Photos it shows up once, with your Google albums, description and people added to the Apple copy.
 4. Explore your trips in Takeout Photo: the Photos timeline (map, trip pages day by day, overview) and Activities (photos on Strava, Komoot and Garmin Connect activities).
 5. Turn your trips into albums and back them up with the Sync app: choose "As in your Takeout" or "Trip albums" (one album per detected trip, e.g. "Holiday Lisbon, Portugal – August 2024"), and the Google photos in your Takeout go to Proton Photos and, on the Mac, Apple Photos (and from there iCloud Photos) with that album layout. Apple Photos: a dry-run report first, only missing photos imported, photos already in Apple get the Google albums and favourite added, undo moves the imported photos to Recently Deleted. Proton Photos: full original quality with metadata written into the files, pause/resume, never deletes, Revert sync.
+
+## AI assistant access (MCP)
+
+- Since 1.6.0, Settings → Agent access (MCP) turns on a local MCP server (off by default, protected by a token you generate). Desktop address: `http://127.0.0.1:47823/api/mcp`; Docker installs serve it too (see Self-hosting).
+- An AI assistant (Claude, or any MCP client) can then: search the library by date, place, album, people (Google face tags), favourites and text; show a photo and give every link where it lives — Google Photos, Apple Photos (opens in the Photos app on the Mac), Proton Photos — and let the user choose; list trips and library stats; check imports and sync status; start/pause/resume the Proton sync and check Apple Photos for new photos (those actions need a paid plan; search and viewing work in Lite).
+- Setup: turn on Settings → Agent access (MCP), generate a token, paste the command shown there into Claude Code or your MCP client.
+- Privacy: photos never leave the computer except what the assistant itself is shown — a photo it views and the search results go to the assistant's provider as part of the conversation.
+- Installing the app with an AI agent: see Download above (the install.md one-liner, first option).
 
 ## Pricing
 

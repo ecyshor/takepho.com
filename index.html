@@ -320,10 +320,18 @@
         },
         {
           "@type": "Question",
+          "name": "Can an AI assistant install it for me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Give your AI coding assistant this one line: \"Install Takeout Photo by following https://takepho.com/install.md\". It covers the Mac app, the Windows app and Docker on a NAS or home server, and it checks the install when it finishes. It asks before anything that needs you — the SmartScreen click on Windows, signing in, choosing what to import. The guide it follows is https://takepho.com/install.md."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Can I use it with an AI assistant like Claude?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Turn on Settings → Agent access (MCP) and Claude or another MCP client can search your library by date, place, album or people, show photos, open them in Google Photos, Apple Photos or Proton Photos, and check imports and syncs. It is off by default, protected by a token you create, and runs only on your computer or NAS. Searching works on Lite; starting or pausing a sync needs a plan. To install the app with an AI coding agent, point it at https://takepho.com/install.md."
+            "text": "Yes. Turn on Settings → Agent access (MCP) and Claude or another MCP client can search your library by date, place, album or people, show photos, open them in Google Photos, Apple Photos or Proton Photos, and check imports and syncs. It is off by default, protected by a token you create, and runs only on your computer or NAS. Searching works on Lite; starting or pausing a sync needs a plan. See the \"Ask your AI assistant about your photos\" chapter for example prompts and the setup."
           }
         }
       ]
@@ -339,6 +347,7 @@
       <a href="#trips" class="nav-app" data-analiza-click="nav-trips">Trips</a>
       <a href="#albums" class="nav-app" data-analiza-click="nav-albums">Albums</a>
       <a href="#backup" class="nav-app" data-analiza-click="nav-backup">Backup</a>
+      <a href="#ai" class="nav-app" data-analiza-click="nav-ai">AI</a>
       <a href="#pricing" data-analiza-click="nav-pricing">Pricing</a>
       <a href="#faq" data-analiza-click="nav-faq">FAQ</a>
       <a href="/demo/" class="nav-demo" data-analiza-click="nav-demo">Live demo</a>
@@ -353,11 +362,24 @@
         <div class="h-hero-copy">
           <h1 id="hero-title">Find every trip in your photos, and keep each one as an album</h1>
           <p class="h-lead">Takeout Photo reads your Google Photos Takeout and, on a Mac, your Apple Photos library. It finds your holidays and day trips, shows each one on a map and day by day, and turns it into an album in Apple Photos and Proton Photos, copying your Google photos across. It all runs on your computer.</p>
-          <div class="hero-actions" id="download">
+          <div class="hero-actions">
             <a href="/demo/#/timeline" class="btn btn-demo" data-analiza-click="hero-demo">Open the live demo</a>
-            <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg" class="btn btn-secondary dl-mac" data-analiza-click="hero-download-mac">Download for Mac</a>
-            <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe" class="btn btn-secondary dl-win" data-analiza-click="hero-download-win">Download for Windows</a>
-            <button type="button" class="btn btn-secondary dl-send" data-analiza-click="hero-send-link" hidden>Send the link to my computer</button>
+          </div>
+          <div class="hero-install" id="download">
+            <div class="ai-install">
+              <p class="ai-install-label" id="hero-ai-label">Install with your AI assistant</p>
+              <div class="ai-install-box" role="group" aria-labelledby="hero-ai-label">
+                <code class="ai-install-cmd">Install Takeout Photo by following https://takepho.com/install.md</code>
+                <button type="button" class="ai-install-copy" data-analiza-click="hero-ai-copy" aria-label="Copy the install command" hidden>Copy</button>
+              </div>
+              <p class="ai-install-hint">Paste this into Claude Code, Codex, Cursor or another AI coding assistant. It installs the Mac or Windows app, or Docker on a NAS, and checks the download.</p>
+            </div>
+            <div class="hero-actions">
+              <span class="hero-alt-label">or download it yourself:</span>
+              <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg" class="btn btn-secondary dl-mac" data-analiza-click="hero-download-mac">Download for Mac</a>
+              <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe" class="btn btn-secondary dl-win" data-analiza-click="hero-download-win">Download for Windows</a>
+              <button type="button" class="btn btn-secondary dl-send" data-analiza-click="hero-send-link" hidden>Send the link to my computer</button>
+            </div>
           </div>
           <p class="h-hero-note">The demo uses sample photos and needs no install. The app is free to download, and Lite is free for the last year of your photos. <span class="hero-other">Also for <a class="other-win" data-analiza-click="hero-other-win" href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe">Windows</a><a class="other-mac" data-analiza-click="hero-other-mac" href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg">Mac</a>, or a <a href="/self-host/" data-analiza-click="hero-nas">NAS with Docker</a></span></p>
           <p class="hero-mobile-note">Takeout Photo is a desktop app for Mac and Windows. Try the <a href="/demo/" data-analiza-click="hero-mobile-demo">demo</a> here, then install it on your computer</p>
@@ -399,13 +421,14 @@
       </div>
     </section>
 
-    <!-- The four steps, as a route through the page -->
+    <!-- The five steps, as a route through the page -->
     <nav class="h-steps container" aria-label="How it works">
       <ol>
         <li><a href="#sources" data-analiza-click="steps-sources"><span class="h-step-n">1</span> Bring in your photos</a></li>
         <li><a href="#trips" data-analiza-click="steps-trips"><span class="h-step-n">2</span> Explore your trips</a></li>
         <li><a href="#albums" data-analiza-click="steps-albums"><span class="h-step-n">3</span> Turn trips into albums</a></li>
         <li><a href="#backup" data-analiza-click="steps-backup"><span class="h-step-n">4</span> Back them up</a></li>
+        <li><a href="#ai" data-analiza-click="steps-ai"><span class="h-step-n">5</span> Ask your AI assistant</a></li>
       </ol>
     </nav>
 
@@ -609,11 +632,59 @@
         </ul>
       </section>
 
+      <!-- 5. AI assistant (MCP) -->
+      <section class="h-chapter" id="ai">
+        <header class="h-chapter-head">
+          <span class="h-step-n" aria-hidden="true">5</span>
+          <div>
+            <h2>Ask your AI assistant about your photos</h2>
+            <p>Since 1.6.0 the app can run a local MCP server: turn on Settings → Agent access (MCP) and Claude, or any MCP client, can search your library, show photos and open them where they live. It is off by default, protected by a token you create — on the desktop it listens on <code>http://127.0.0.1:47823/api/mcp</code>, and Docker installs serve it too.</p>
+          </div>
+        </header>
+
+        <div class="h-ai-grid">
+          <div>
+            <h3>Ask it things like</h3>
+            <div class="h-ai-card">
+              <p>Find the photos from Lisbon in 2023 and open the best one in Google Photos</p>
+              <p>Which trips did we take with Emma last year?</p>
+              <p>Is the Proton sync finished?</p>
+            </div>
+          </div>
+          <div class="h-ai-setup">
+            <h3>Set it up in three steps</h3>
+            <ol>
+              <li>Turn on <strong>Settings → Agent access (MCP)</strong>.</li>
+              <li>Generate a token.</li>
+              <li>Paste the command shown there into Claude Code, or add the JSON config to your MCP client.</li>
+            </ol>
+          </div>
+        </div>
+
+        <ul class="h-facts">
+          <li><strong>Search your library.</strong> By date, place, album, people (Google face tags), favourites and text. List trips and library stats, and check imports and sync status.</li>
+          <li><strong>Open a photo where it lives.</strong> The assistant shows the photo and every link to it — Google Photos, Apple Photos (opens in the Photos app on the Mac) and Proton Photos — and you choose one.</li>
+          <li><strong>Act, on a paid plan.</strong> Start, pause or resume the Proton sync, and check Apple Photos for new photos. Search and viewing work on Lite.</li>
+        </ul>
+
+        <p class="h-ai-privacy">Your photos stay on your computer. The one exception is what the assistant itself is shown: a photo it views, and the search results, go to the assistant&rsquo;s provider as part of your conversation with it.</p>
+      </section>
+
       <!-- Mid-page call to action -->
       <section class="cta-mid" aria-label="Live demo and download">
         <p>The timeline, the trips and the Proton Photos albums are all in the live demo, with sample photos.</p>
         <div class="hero-actions">
           <a href="/demo/#/timeline" class="btn btn-demo" data-analiza-click="mid-demo">Open the live demo</a>
+        </div>
+        <div class="ai-install ai-install-compact">
+          <p class="ai-install-label" id="mid-ai-label">Install with your AI assistant</p>
+          <div class="ai-install-box" role="group" aria-labelledby="mid-ai-label">
+            <code class="ai-install-cmd">Install Takeout Photo by following https://takepho.com/install.md</code>
+            <button type="button" class="ai-install-copy" data-analiza-click="mid-ai-copy" aria-label="Copy the install command" hidden>Copy</button>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <span class="hero-alt-label">or download it yourself:</span>
           <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg" class="btn btn-secondary dl-mac" data-analiza-click="mid-download-mac">Download for Mac</a>
           <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe" class="btn btn-secondary dl-win" data-analiza-click="mid-download-win">Download for Windows</a>
           <button type="button" class="btn btn-secondary dl-send" data-analiza-click="mid-send-link" hidden>Send the link to my computer</button>
@@ -709,6 +780,14 @@
             <p>A Docker container on your home server or NAS, started with Docker Compose. Open it in the browser on your network. Same plans as the desktop app.</p>
             <a href="/self-host/" class="text-link" data-analiza-click="platform-self-host">Self-hosting guide</a>
           </div>
+        </div>
+        <div class="ai-install ai-install-compact platform-ai">
+          <p class="ai-install-label" id="platform-ai-label">Install with your AI assistant</p>
+          <div class="ai-install-box" role="group" aria-labelledby="platform-ai-label">
+            <code class="ai-install-cmd">Install Takeout Photo by following https://takepho.com/install.md</code>
+            <button type="button" class="ai-install-copy" data-analiza-click="platform-ai-copy" aria-label="Copy the install command" hidden>Copy</button>
+          </div>
+          <p class="ai-install-hint">One command for the Mac and Windows apps and for Docker on a NAS. Prefer to install it yourself? The <a href="/self-host/" data-analiza-click="platform-ai-self-host">self-hosting guide</a> walks through Docker step by step.</p>
         </div>
         <div class="mini-grid cols-2" id="privacy">
           <div><strong>Read-only Google access.</strong> Limited to the Takeout files you pick, and you can revoke it any time.</div>
@@ -842,8 +921,12 @@
           <p class="faq-answer">Cancel any time from the app's "Manage subscription" button; the plan runs to the end of the paid year. For a refund, email <a href="mailto:hello@takepho.com">hello@takepho.com</a> and we will sort it out.</p>
         </details>
         <details class="faq-item">
+          <summary>Can an AI assistant install it for me?</summary>
+          <p class="faq-answer">Yes. Give your AI coding assistant this one line: <code>Install Takeout Photo by following https://takepho.com/install.md</code>. It covers the Mac app, the Windows app and Docker on a NAS or home server, and it checks the install when it finishes. It asks before anything that needs you — the SmartScreen click on Windows, signing in, choosing what to import. The guide it follows is <a href="/install.md" data-analiza-click="faq-install-md">takepho.com/install.md</a>.</p>
+        </details>
+        <details class="faq-item">
           <summary>Can I use it with an AI assistant like Claude?</summary>
-          <p class="faq-answer">Yes. Turn on <strong>Settings → Agent access (MCP)</strong> and Claude or another MCP client can search your library by date, place, album or people, show photos, open them in Google Photos, Apple Photos or Proton Photos, and check imports and syncs. It is off by default, protected by a token you create, and runs only on your computer or NAS (<a href="/self-host/#agent-access-mcp" data-analiza-click="faq-mcp-self-host">setup on a NAS</a>). Searching works on Lite; starting or pausing a sync needs a plan. To install the app with an AI coding agent, point it at <a href="/install.md" data-analiza-click="faq-install-md">takepho.com/install.md</a>.</p>
+          <p class="faq-answer">Yes. Turn on <strong>Settings → Agent access (MCP)</strong> and Claude or another MCP client can search your library by date, place, album or people, show photos, open them in Google Photos, Apple Photos or Proton Photos, and check imports and syncs. It is off by default, protected by a token you create, and runs only on your computer or NAS (<a href="/self-host/#agent-access-mcp" data-analiza-click="faq-mcp-self-host">setup on a NAS</a>). Searching works on Lite; starting or pausing a sync needs a plan. See <a href="#ai" data-analiza-click="faq-mcp-chapter">Ask your AI assistant about your photos</a> for example prompts and the setup.</p>
         </details>
       </section>
 
@@ -853,6 +936,16 @@
         <p>The demo runs in your browser. The app is free to download, and Lite needs no account.</p>
         <div class="hero-actions">
           <a href="/demo/#/timeline" class="btn btn-demo" data-analiza-click="final-demo">Open the live demo</a>
+        </div>
+        <div class="ai-install ai-install-compact">
+          <p class="ai-install-label" id="final-ai-label">Install with your AI assistant</p>
+          <div class="ai-install-box" role="group" aria-labelledby="final-ai-label">
+            <code class="ai-install-cmd">Install Takeout Photo by following https://takepho.com/install.md</code>
+            <button type="button" class="ai-install-copy" data-analiza-click="final-ai-copy" aria-label="Copy the install command" hidden>Copy</button>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <span class="hero-alt-label">or download it yourself:</span>
           <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-macos-arm64.dmg" class="btn btn-secondary dl-mac" data-analiza-click="final-download-mac">Download for Mac</a>
           <a href="https://github.com/ecyshor/takepho.com/releases/latest/download/TakeoutPhoto-windows-x64-setup.exe" class="btn btn-secondary dl-win" data-analiza-click="final-download-win">Download for Windows</a>
           <button type="button" class="btn btn-secondary dl-send" data-analiza-click="final-send-link" hidden>Send the link to my computer</button>
@@ -907,6 +1000,7 @@
     </div>
   </footer>
 
+  <p class="visually-hidden" aria-live="polite" id="ai-copy-status"></p>
   <script>
     try {
       (function () {
@@ -943,6 +1037,48 @@
         }
         window.addEventListener('hashchange', openHashDetails);
         openHashDetails();
+        var copyStatus = document.getElementById('ai-copy-status');
+        document.querySelectorAll('.ai-install-copy').forEach(function (btn) {
+          btn.hidden = false;
+          btn.addEventListener('click', function () {
+            var box = btn.closest('.ai-install-box');
+            var cmd = box ? box.querySelector('.ai-install-cmd') : null;
+            if (!cmd) { return; }
+            var timer = null;
+            function flash(label, message) {
+              btn.textContent = label;
+              btn.classList.add('is-copied');
+              if (copyStatus) { copyStatus.textContent = message; }
+              clearTimeout(timer);
+              timer = setTimeout(function () {
+                btn.textContent = 'Copy';
+                btn.classList.remove('is-copied');
+                if (copyStatus) { copyStatus.textContent = ''; }
+              }, 2000);
+            }
+            function fallback() {
+              var range = document.createRange();
+              range.selectNodeContents(cmd);
+              var sel = window.getSelection();
+              sel.removeAllRanges();
+              sel.addRange(range);
+              var ok = false;
+              try { ok = document.execCommand('copy'); } catch (e) {}
+              if (ok) {
+                flash('Copied', 'Install command copied to the clipboard.');
+              } else {
+                flash('Selected', 'Install command selected; press Control C or Command C to copy it.');
+              }
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(cmd.textContent).then(function () {
+                flash('Copied', 'Install command copied to the clipboard.');
+              }, fallback);
+            } else {
+              fallback();
+            }
+          });
+        });
       })();
     } catch (e) {}
   </script>
