@@ -229,6 +229,9 @@
           # in the shell or in a .env file next to the compose file.
           # A host path like ./data or /volume1/takeout makes it a bind mount.
           # Never share a data dir with a running dev backend.
+          # Image version: TAKEPHO_VERSION=1.4.0 in .env pins a release (versions:
+          # https://github.com/ecyshor/takepho.com/releases); unset = latest, the
+          # newest build, which moves more often than releases.
           # Security: Google sign-in is ON in this file (AUTH_ENABLED, default true here;
           # the app itself defaults to off). Put the accounts allowed to sign in in
           # backend.env, e.g. AUTH_ALLOWED_EMAILS=you@gmail.com - without it the
@@ -241,7 +244,7 @@
 
           services:
             app:
-              image: ghcr.io/ecyshor/takepho:latest
+              image: ghcr.io/ecyshor/takepho:${TAKEPHO_VERSION:-latest}
               restart: unless-stopped
               # Grace period for SIGTERM: the app stops running work gracefully (persisted as
               # &quot;interrupted&quot; and resumed automatically on the next start) within ~25 s — see
@@ -329,8 +332,12 @@
           <code>backend.env.example</code> from this page
           (<code>https://takepho.com/self-host/backend.env.example</code>) and copy it to
           <code>backend.env</code> to start; the file is optional — plus the compose variables
-          (<code>TIMELINE_PORT</code>, <code>TAKEOUT_DIR</code>, <code>TIMELINE_DATA</code>, <code>TIMELINE_MODELS</code>, <code>APPS</code>,
-          <code>GOOGLE_API_KEY</code>) in a <code>.env</code> next to the compose file. The <code>backend.env</code> options:</p>
+          (<code>TAKEPHO_VERSION</code>, <code>TIMELINE_PORT</code>, <code>TAKEOUT_DIR</code>, <code>TIMELINE_DATA</code>,
+          <code>TIMELINE_MODELS</code>, <code>APPS</code>, <code>GOOGLE_API_KEY</code>) in a <code>.env</code> next to the compose
+          file. <code>TAKEPHO_VERSION</code> picks the image tag: a release version such as <code>1.4.0</code>
+          pins the install to that release, unset means <code>latest</code> (the newest build).
+          Installing with an AI agent? https://takepho.com/install.md is a step-by-step
+          guide written for agents. The <code>backend.env</code> options:</p>
           <table class="price-table">
           <thead>
           <tr>
@@ -400,7 +407,7 @@
           <ul>
           <li>
           <p>Prebuilt CUDA image (<code>linux/amd64</code> only): set
-          <code>image: ghcr.io/ecyshor/takepho-cuda:latest</code> in
+          <code>image: ghcr.io/ecyshor/takepho-cuda:${TAKEPHO_VERSION:-latest}</code> in
           <code>compose.yaml</code> and reserve the GPU:</p>
           <pre><code>    deploy:
                 resources:
@@ -493,6 +500,7 @@
           <h2 id="updating">Updating</h2>
           <pre><code>docker compose pull
           docker compose up -d</code></pre>
+          <p>With <code>TAKEPHO_VERSION</code> pinned in <code>.env</code>, set it to the new release first.</p>
           <p>Your data lives in the volumes and survives <code>down</code> and recreate. Only
           <code>docker compose down -v</code> deletes the data volumes.</p>
           <h3 id="restarts-and-updates-resume-running-work-automatically">Restarts and updates resume running work automatically</h3>
